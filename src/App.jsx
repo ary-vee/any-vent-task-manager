@@ -1,17 +1,19 @@
 import { Routes, Route } from "react-router-dom";
-import './App.css'
 import Register from "./pages/Register";
-import LoginPage from './pages/Login'
+import LoginPage from "./pages/Login";
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-vh-100 bg-light">
       <Routes>
-         <Route path="/" element={<LoginPage />} />
-        <Route path="/register" element={<Register/>} />
+        {/* Login page */}
+        <Route path="/" element={<LoginPage />} />
+
+        {/* Registration page */}
+        <Route path="/register" element={<Register />} />
       </Routes>
     </div>
   );
 }
 
-export default App
+export default App;
