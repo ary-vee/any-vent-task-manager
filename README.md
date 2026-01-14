@@ -15,11 +15,6 @@ This guide explains how to run the application locally.
 - Context API
 - Local Storage
 
----
-
-
----
-
 # 📥 1. Clone the Repository
 git clone <github-repo-url>
 
