@@ -1,8 +1,10 @@
 import { useEvents } from "../context/EventContext";
-import { Card, Container, Row, Col } from "react-bootstrap";
+import { Card, Container, Row, Col, Button } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
-  const { events } = useEvents();
+  const { events, deleteEvent } = useEvents();
+  const navigate = useNavigate();
 
   return (
     <Container className="mt-4">
@@ -21,10 +23,25 @@ export default function Dashboard() {
                 <Card.Subtitle className="mb-2 text-muted">
                   {event.date} @ {event.time}
                 </Card.Subtitle>
-
                 <Card.Text>{event.description}</Card.Text>
-
                 <small className="text-muted">{event.location}</small>
+
+                <div className="d-flex justify-content-between mt-3">
+                  <Button
+                    variant="outline-primary"
+                    size="sm"
+                    onClick={() => navigate(`/edit/${event.id}`)}
+                  >
+                    Edit
+                  </Button>
+                  <Button
+                    variant="outline-danger"
+                    size="sm"
+                    onClick={() => deleteEvent(event.id)}
+                  >
+                    Delete
+                  </Button>
+                </div>
               </Card.Body>
             </Card>
           </Col>

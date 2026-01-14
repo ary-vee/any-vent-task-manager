@@ -25,9 +25,6 @@ export default function Header() {
                 <Nav.Link as={Link} to="/">
                   Login
                 </Nav.Link>
-                <Nav.Link as={Link} to="/add">
-                  Add Event
-                </Nav.Link>
                 <Nav.Link as={Link} to="/register">
                   Register
                 </Nav.Link>
@@ -37,6 +34,9 @@ export default function Header() {
               <>
                 <Nav.Link as={Link} to="/dashboard">
                   Dashboard
+                </Nav.Link>
+                <Nav.Link as={Link} to="/add">
+                  Add Event
                 </Nav.Link>
                 <Button variant="outline-danger" onClick={handleLogout}>
                   Logout

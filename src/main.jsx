@@ -9,12 +9,12 @@ import { EventProvider } from "./context/EventContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <EventProvider>
+    <AuthProvider>
+      <EventProvider>
+        <BrowserRouter>
           <App />
-        </EventProvider>
-      </AuthProvider>
-    </BrowserRouter>
+        </BrowserRouter>
+      </EventProvider>
+    </AuthProvider>
   </StrictMode>
 );

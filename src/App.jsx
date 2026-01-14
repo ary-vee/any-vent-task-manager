@@ -1,20 +1,19 @@
 import { Routes, Route } from "react-router-dom";
-import Register from "./pages/Register";
+import Header from "./components/Header";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import AddEvent from "./pages/AddEvent";
+import EditEvent from "./pages/EditEvent";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Header from "./components/Header";
 
 function App() {
   return (
     <>
       <Header />
-
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
-
         <Route
           path="/dashboard"
           element={
@@ -23,12 +22,19 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/add"
           element={
             <ProtectedRoute>
               <AddEvent />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/edit/:id"
+          element={
+            <ProtectedRoute>
+              <EditEvent />
             </ProtectedRoute>
           }
         />
