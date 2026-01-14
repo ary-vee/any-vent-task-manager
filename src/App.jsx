@@ -23,6 +23,14 @@ function App() {
           }
         />
         <Route
+          path="/help"
+          element={
+            <ProtectedRoute>
+              <Help />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/add"
           element={
             <ProtectedRoute>
