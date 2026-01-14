@@ -66,7 +66,7 @@ export default function Register() {
           />
         </div>
 
-        <button type="submit" className="btn btn-success w-100">
+        <button type="submit" className="btn btn-success w-100 w-md-auto">
           Register
         </button>
       </form>

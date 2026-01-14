@@ -14,9 +14,9 @@ export default function Dashboard() {
         <p className="text-muted">No events yet. Add one!</p>
       )}
 
-      <Row>
+      <Row className="g-3">
         {events.map((event) => (
-          <Col key={event.id} md={6} lg={4} className="mb-4">
+          <Col key={event.id} xs={12} sm={6} md={6} lg={4}>
             <Card className="h-100 shadow-sm">
               <Card.Body>
                 <Card.Title>{event.title}</Card.Title>

@@ -18,7 +18,8 @@ export default function AddEvent() {
     location: "",
   });
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -39,46 +40,50 @@ export default function AddEvent() {
 
   return (
     <Container className="mt-4">
-      <h2>Add Event</h2>
-      <Form onSubmit={handleSubmit}>
-        <Form.Control
-          name="title"
-          placeholder="Event Name"
-          value={form.title}
-          onChange={handleChange}
-          className="mb-3"
-        />
-        <Form.Control
-          type="date"
-          name="date"
-          value={form.date}
-          onChange={handleChange}
-          className="mb-3"
-        />
-        <Form.Control
-          type="time"
-          name="time"
-          value={form.time}
-          onChange={handleChange}
-          className="mb-3"
-        />
-        <Form.Control
-          name="location"
-          placeholder="Location"
-          value={form.location}
-          onChange={handleChange}
-          className="mb-3"
-        />
-        <Form.Control
-          as="textarea"
-          name="description"
-          placeholder="Description"
-          value={form.description}
-          onChange={handleChange}
-          className="mb-3"
-        />
-        <Button type="submit">Create Event</Button>
-      </Form>
+      <div className="mx-auto" style={{ maxWidth: "600px" }}>
+        <h2>Add Event</h2>
+        <Form onSubmit={handleSubmit}>
+          <Form.Control
+            name="title"
+            placeholder="Event Name"
+            value={form.title}
+            onChange={handleChange}
+            className="mb-3"
+          />
+          <Form.Control
+            type="date"
+            name="date"
+            value={form.date}
+            onChange={handleChange}
+            className="mb-3"
+          />
+          <Form.Control
+            type="time"
+            name="time"
+            value={form.time}
+            onChange={handleChange}
+            className="mb-3"
+          />
+          <Form.Control
+            name="location"
+            placeholder="Location"
+            value={form.location}
+            onChange={handleChange}
+            className="mb-3"
+          />
+          <Form.Control
+            as="textarea"
+            name="description"
+            placeholder="Description"
+            value={form.description}
+            onChange={handleChange}
+            className="mb-3"
+          />
+          <Button type="submit" className="w-100 w-md-auto">
+            Create Event
+          </Button>
+        </Form>
+      </div>
     </Container>
   );
 }

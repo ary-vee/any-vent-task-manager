@@ -62,7 +62,7 @@ export default function EditEvent() {
           onChange={handleChange}
           className="mb-3"
         />
-        <Button type="submit">Save Changes</Button>
+        <Button type="submit" className="w-100 w-md-auto">Save Changes</Button>
       </Form>
     </Container>
   );

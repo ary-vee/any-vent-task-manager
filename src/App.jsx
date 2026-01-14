@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import AddEvent from "./pages/AddEvent";
+import Help from "./pages/Help";
 import EditEvent from "./pages/EditEvent";
 import ProtectedRoute from "./components/ProtectedRoute";
 
