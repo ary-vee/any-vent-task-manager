@@ -8,13 +8,24 @@ import Help from "./pages/Help";
 import EditEvent from "./pages/EditEvent";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+/**
+ * Main App component
+ * Handles routing and renders the Header
+ * @returns {JSX.Element}
+ */
 function App() {
   return (
     <>
+      {/* Global navigation bar */}
       <Header />
+
+      {/* Application routes */}
       <Routes>
+        {/* Public routes */}
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
+
+        {/* Protected routes: only accessible when logged in */}
         <Route
           path="/dashboard"
           element={

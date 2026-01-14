@@ -1,69 +1,97 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { v4 as uuidv4 } from "uuid";
+import { createContext, useContext, useState } from "react";
 
+/**
+ * Authentication Context
+ */
 const AuthContext = createContext();
 
+/**
+ * Hook to access authentication state and methods
+ * @returns {{
+ *   user: object|null,
+ *   register: Function,
+ *   login: Function,
+ *   logout: Function
+ * }}
+ */
+export function useAuth() {
+  return useContext(AuthContext);
+}
+
+/**
+ * AuthProvider wraps the app and provides authentication state
+ * @param {{ children: JSX.Element }} props
+ */
 export function AuthProvider({ children }) {
-  const [users, setUsers] = useState([]);
-  const [user, setUser] = useState(null);
+  /**
+   * Currently logged-in user
+   * @type {[Object|null, Function]}
+   */
+  const [user, setUser] = useState(() => {
+    const saved = localStorage.getItem("user");
+    return saved ? JSON.parse(saved) : null;
+  });
 
-  // Load users + session on startup
-  useEffect(() => {
-    const storedUsers = JSON.parse(localStorage.getItem("users")) || [];
-    const storedUser = JSON.parse(localStorage.getItem("currentUser"));
+  /**
+   * Registered users stored locally
+   * @type {[Array, Function]}
+   */
+  const [users, setUsers] = useState(() => {
+    const saved = localStorage.getItem("users");
+    return saved ? JSON.parse(saved) : [];
+  });
 
-    setUsers(storedUsers);
-    setUser(storedUser);
-  }, []);
-
-  // Persist users
-  useEffect(() => {
-    localStorage.setItem("users", JSON.stringify(users));
-  }, [users]);
-
-  // Persist session
-  useEffect(() => {
-    localStorage.setItem("currentUser", JSON.stringify(user));
-  }, [user]);
-
-  const register = (userData) => {
+  /**
+   * Registers a new user
+   * @param {{name: string, email: string, password: string}} data
+   */
+  const register = (data) => {
     const newUser = {
-      id: uuidv4(),
-      ...userData
+      id: crypto.randomUUID(),
+      name: data.name,
+      email: data.email,
+      username: data.email, // 👈 lock this in
+      password: data.password,
     };
 
-    setUsers([...users, newUser]);
+    const updatedUsers = [...users, newUser];
+
+    setUsers(updatedUsers);
     setUser(newUser);
+
+    localStorage.setItem("users", JSON.stringify(updatedUsers));
+    localStorage.setItem("user", JSON.stringify(newUser));
   };
 
+  /**
+   * Logs a user in using email + password
+   * @param {string} email
+   * @param {string} password
+   * @returns {boolean}
+   */
   const login = (email, password) => {
-    const found = users.find(
+    const foundUser = users.find(
       (u) => u.email === email && u.password === password
     );
 
-    if (!found) return false;
+    if (!foundUser) return false;
 
-    setUser(found);
+    setUser(foundUser);
+    localStorage.setItem("user", JSON.stringify(foundUser));
     return true;
   };
 
+  /**
+   * Logs out the current user
+   */
   const logout = () => {
     setUser(null);
+    localStorage.removeItem("user");
   };
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        users,
-        register,
-        login,
-        logout
-      }}
-    >
+    <AuthContext.Provider value={{ user, register, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 }
-
-export const useAuth = () => useContext(AuthContext);

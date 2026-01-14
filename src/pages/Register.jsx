@@ -2,25 +2,51 @@ import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
+/**
+ * Registration page for creating a new user account
+ * @returns {JSX.Element}
+ */
 export default function Register() {
+  /**
+   * Authentication context
+   */
   const { register } = useAuth();
+
+  /**
+   * React Router navigation
+   */
   const navigate = useNavigate();
+
+  /**
+   * Registration form state
+   * @type {[{name: string, email: string, password: string}, Function]}
+   */
   const [form, setForm] = useState({
     name: "",
     email: "",
     password: "",
   });
 
+  /**
+   * Handles registration form submission
+   * @param {React.FormEvent} e
+   */
   const handleSubmit = (e) => {
     e.preventDefault();
+
     if (!form.name || !form.email || !form.password) {
-      return alert("All fields are required");
+      alert("All fields are required");
+      return;
     }
 
-    // Register the user
+    /**
+     * Register the user
+     */
     register(form);
 
-    // Navigate to dashboard after registration
+    /**
+     * Redirect to dashboard after successful registration
+     */
     navigate("/dashboard");
   };
 
@@ -31,7 +57,7 @@ export default function Register() {
         className="bg-white p-4 rounded shadow"
         style={{ maxWidth: "400px", width: "100%" }}
       >
-        <h2 className="text-center mb-4">Register</h2>
+        <h2 className="text-center mb-4">ANY-VENT Register</h2>
 
         <div className="mb-3">
           <input

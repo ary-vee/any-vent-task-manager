@@ -1,5 +1,11 @@
 import { Container } from "react-bootstrap";
 
+/**
+ * Help page
+ * Provides users with instructions on how to use the Event Planner app,
+ * including registration, login, event creation, editing, deletion,
+ * and navigation tips.
+ */
 export default function Help() {
   return (
     <Container className="mt-4">
@@ -7,10 +13,12 @@ export default function Help() {
       <hr />
 
       <h4>Getting Started</h4>
+      <h2 className="mb-3">ANY-VENT Help & Instructions</h2>
+
       <p className="mb-3">
-        To use this app, first <strong>register</strong> with your name, email,
-        username, and password. Once registered, <strong>log in</strong> to
-        access your dashboard.
+        To use <strong>ANY-VENT</strong>, first <strong>register</strong> with your name,
+        email, username, and password. Once registered, <strong>log in</strong>{" "}
+        to access your dashboard.
       </p>
 
       <h4>Dashboard</h4>
